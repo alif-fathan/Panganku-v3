@@ -416,7 +416,7 @@ export default function HarvestPage() {
                         {trackedDelivery.route_distance_km != null &&
                           ` • sisa ±${trackedDelivery.route_distance_km} km`}
                       </div>
-                      <div className="text-[10px] text-[#49636B] mt-0.5">
+                      <div className="text-[10px] text-[#354F58] mt-0.5">
                         {trackedDelivery.route_source || "Estimasi lokal; waktu dapat berubah sesuai kondisi jalan."}
                       </div>
                     </div>
@@ -435,7 +435,7 @@ export default function HarvestPage() {
                       style={{ width: `${trackedDelivery.progress_pct}%` }}
                     />
                   </div>
-                  <div className="flex justify-between text-[10px] text-[#49636B] mt-1">
+                  <div className="flex justify-between text-[10px] text-[#354F58] mt-1">
                     <span>Asal: Lahan Petani</span>
                     <span>Tujuan: {trackedDelivery.delivery_location}</span>
                   </div>
@@ -453,8 +453,8 @@ export default function HarvestPage() {
                         />
                         <div className="text-xs flex-1">
                           <div className="font-bold text-charcoal">{ev.title}</div>
-                          <div className="text-[11px] text-[#49636B]">{ev.description}</div>
-                          <div className="text-[10px] font-mono text-[#63808b] mt-0.5">
+                          <div className="text-[11px] text-[#354F58]">{ev.description}</div>
+                          <div className="text-[10px] font-mono text-[#4F6972] mt-0.5">
                             {formatDateID(ev.timestamp)} • {Number(ev.lat).toFixed(4)},{" "}
                             {Number(ev.lng).toFixed(4)}
                           </div>
@@ -490,7 +490,7 @@ export default function HarvestPage() {
                         <h3 className="text-sm font-bold text-charcoal mt-0.5">
                           {d.commodity} ({d.quantity_kg} kg)
                         </h3>
-                        <div className="text-xs text-[#49636B] mt-0.5">
+                        <div className="text-xs text-[#354F58] mt-0.5">
                           {d.courier_provider}
                         </div>
                       </div>
@@ -543,7 +543,7 @@ export default function HarvestPage() {
             <Card className="overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-white/60 text-[#49636B] border-b border-[#DCE8D3]">
+                  <thead className="bg-white/60 text-[#354F58] border-b border-[#DCE8D3]">
                     <tr>
                       <th className="py-3 px-5 font-semibold">Tanggal Panen</th>
                       <th className="py-3 px-5 font-semibold">Proyek</th>
@@ -763,7 +763,7 @@ export default function HarvestPage() {
               />
             </div>
           </div>
-          <p className="text-[10px] text-slate-500 -mt-2">
+          <p className="text-[10px] text-slate-600 -mt-2">
             Koordinat berasal dari PO dan dapat disesuaikan sebelum pengiriman dibuat.
           </p>
           <div>

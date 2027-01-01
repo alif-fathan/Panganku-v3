@@ -196,32 +196,32 @@ export default function FinancesPage() {
           <div className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <Card className="p-5">
-                <div className="text-xs text-[#49636B]">Total Biaya Operasional</div>
+                <div className="text-xs text-[#354F58]">Total Biaya Operasional</div>
                 <div className="text-2xl font-extrabold text-charcoal tabular-nums mt-1">
                   {formatRupiah(projection.total_costs)}
                 </div>
-                <div className="text-[11px] text-[#5c7a85] mt-1">
+                <div className="text-[11px] text-[#405B65] mt-1">
                   {projection.cost_item_count} transaksi tercatat
                 </div>
               </Card>
               <Card className="p-5">
-                <div className="text-xs text-[#49636B] flex items-center">
+                <div className="text-xs text-[#354F58] flex items-center">
                   Harga Impas (Break-even)
                   <TooltipInfo text="Harga jual minimum per kg yang diperlukan untuk menutup seluruh biaya produksi." />
                 </div>
                 <div className="text-2xl font-extrabold text-charcoal tabular-nums mt-1">
                   {formatRupiah(projection.break_even_price)}/kg
                 </div>
-                <div className="text-[11px] text-[#5c7a85] mt-1">
+                <div className="text-[11px] text-[#405B65] mt-1">
                   Untuk target {projection.expected_yield_kg} kg
                 </div>
               </Card>
               <Card className="p-5">
-                <div className="text-xs text-[#49636B]">Estimasi Pendapatan Kotor</div>
+                <div className="text-xs text-[#354F58]">Estimasi Pendapatan Kotor</div>
                 <div className="text-2xl font-extrabold text-charcoal tabular-nums mt-1">
                   {formatRupiah(projection.gross_revenue)}
                 </div>
-                <div className="text-[11px] text-[#5c7a85] mt-1">
+                <div className="text-[11px] text-[#405B65] mt-1">
                   @ {formatRupiah(projection.selling_price_per_kg)}/kg
                 </div>
               </Card>
@@ -309,7 +309,7 @@ export default function FinancesPage() {
             <div className="p-5 border-b border-[#DCE8D3] flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold">Daftar Pengeluaran Tercatat</h3>
-                <p className="text-xs text-[#49636B]">
+                <p className="text-xs text-[#354F58]">
                   Total: <strong className="text-forest">{formatRupiah(costList?.total_amount)}</strong> ({costList?.count || 0} item)
                 </p>
               </div>
@@ -319,7 +319,7 @@ export default function FinancesPage() {
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-warmbg text-[#49636B] border-b border-[#DCE8D3]">
+                <thead className="bg-warmbg text-[#354F58] border-b border-[#DCE8D3]">
                   <tr>
                     <th className="py-3 px-5 font-semibold">Tanggal</th>
                     <th className="py-3 px-5 font-semibold">Kategori</th>
@@ -367,7 +367,7 @@ export default function FinancesPage() {
                   <h3 className="text-sm font-bold text-charcoal">
                     Simulator Skenario Bisnis
                   </h3>
-                  <p className="text-xs text-[#49636B]">
+                  <p className="text-xs text-[#354F58]">
                     Geser nilai untuk melihat dampak instan ke keuntungan & harga impas.
                   </p>
                 </div>

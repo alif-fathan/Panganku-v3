@@ -38,7 +38,7 @@ const config: Config = {
           500: "#7CCCE6",
         },
         warmbg: "#F7F9E1",
-        charcoal: "#204654",
+        charcoal: "#183944",
         mutedbg: "#E9EECF",
       },
       fontFamily: {

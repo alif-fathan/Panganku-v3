@@ -256,12 +256,15 @@ export function AppShell({
         {(pathname === "/marketplace" || pathname === "/marketplace/") && (
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed inset-0 -z-10"
-            style={{
-              backgroundColor: "#F7F9E1",
-              backgroundImage:
-                "radial-gradient(ellipse at 12% 12%, rgba(202, 255, 166, 0.58) 0%, transparent 46%), radial-gradient(ellipse at 88% 10%, rgba(169, 224, 241, 0.5) 0%, transparent 44%), radial-gradient(ellipse at 50% 100%, rgba(220, 232, 211, 0.48) 0%, transparent 48%), linear-gradient(135deg, #F7F9E1 0%, #F4F8E9 52%, #EFF8FA 100%)",
-            }}
+            className="pointer-events-none fixed inset-0 -z-10 bg-[#F7F9E1] bg-cover bg-center bg-no-repeat opacity-60"
+            style={{ backgroundImage: "url('/marketplace-bg.jpg')" }}
+          />
+        )}
+        {(pathname === "/purchase-orders" || pathname === "/purchase-orders/") && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 -z-10 bg-[#F7F9E1] bg-cover bg-center bg-no-repeat opacity-50"
+            style={{ backgroundImage: "url('/purchase-orders-bg.jpg')" }}
           />
         )}
         {(pathname === "/reports" || pathname === "/reports/") && (
@@ -323,7 +326,7 @@ export function AppShell({
                 {title || "PANGANKU"}
               </h1>
               {subtitle && (
-                <p className="text-xs text-[#49636B] truncate hidden sm:block">
+                <p className="text-xs text-[#354F58] truncate hidden sm:block">
                   {subtitle}
                 </p>
               )}
@@ -387,7 +390,7 @@ export function AppShell({
               href={item.href}
               className={cn(
                 "relative flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-semibold transition-all duration-200 active:scale-95",
-                active ? "liquid-btn-primary text-forest" : "text-[#49636B] hover:bg-white/40"
+                active ? "liquid-btn-primary text-forest" : "text-[#354F58] hover:bg-white/40"
               )}
             >
               <div className="relative">

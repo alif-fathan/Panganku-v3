@@ -15,8 +15,8 @@
     --color-background: #F7F9E1;
 
     /* Semantic UI Tokens */
-    --color-text-primary: #204654;
-    --color-text-secondary: #49636B;
+    --color-text-primary: #183944;
+    --color-text-secondary: #354F58;
     --color-surface: #FFFFFF;
     --color-surface-ivory: #FBFCEF;
     --color-border: #DCE8D3;
@@ -64,7 +64,7 @@
 @layer components {
   .liquid-glass {
     background:
-      linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.70) 52%, rgba(247, 249, 225, 0.76) 100%);
+      linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(247, 249, 225, 0.82) 100%);
     backdrop-filter: blur(var(--glass-blur)) saturate(165%);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(165%);
     border: 1px solid var(--glass-border);
@@ -74,6 +74,13 @@
       box-shadow var(--motion-hover) var(--ease-fluid),
       border-color var(--motion-hover) var(--ease-fluid),
       background-color var(--motion-hover) var(--ease-fluid);
+  }
+
+  .dashboard-card-surfaces .liquid-glass {
+    backdrop-filter: blur(var(--glass-blur-heavy)) saturate(175%);
+    -webkit-backdrop-filter: blur(var(--glass-blur-heavy)) saturate(175%);
+    border-color: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 12px 34px rgba(32, 70, 84, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 0.94);
   }
 
   .liquid-glass-interactive:hover {

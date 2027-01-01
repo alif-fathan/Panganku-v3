@@ -276,7 +276,7 @@ function FarmerDashboard({ data }: { data: any }) {
   const weatherBadge = DATA_TYPE_LABELS[data.weather?.data_type || "SAMPLE"];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 dashboard-card-surfaces">
       {/* Pending Approval Alert */}
       {data.pending_approvals_count > 0 && (
         <Card className="p-4 bg-amber-50 border-amber-200 flex flex-wrap items-center justify-between gap-3">
@@ -318,13 +318,13 @@ function FarmerDashboard({ data }: { data: any }) {
                   </div>
                   <ArrowUpRight
                     className={`w-4 h-4 ${
-                      c.highlight ? "text-white/60" : "text-[#6b8893]"
+                      c.highlight ? "text-white/60" : "text-[#49636B]"
                     }`}
                   />
                 </div>
                 <div
                   className={`text-xs font-medium mt-3 ${
-                    c.highlight ? "text-white/75" : "text-[#49636B]"
+                    c.highlight ? "text-white/75" : "text-[#354F58]"
                   }`}
                 >
                   {c.label}
@@ -338,7 +338,7 @@ function FarmerDashboard({ data }: { data: any }) {
                 </div>
                 <div
                   className={`text-[11px] mt-1 ${
-                    c.highlight ? "text-white/65" : "text-[#5c7a85]"
+                    c.highlight ? "text-white/65" : "text-[#405B65]"
                   }`}
                 >
                   {c.desc}
@@ -357,7 +357,7 @@ function FarmerDashboard({ data }: { data: any }) {
               <h2 className="text-sm font-bold text-charcoal">
                 Perbandingan Biaya vs Pendapatan per Proyek
               </h2>
-              <p className="text-xs text-[#49636B]">
+              <p className="text-xs text-[#354F58]">
                 Dihitung langsung dari catatan biaya operasional dan proyeksi panen.
               </p>
             </div>
@@ -394,19 +394,19 @@ function FarmerDashboard({ data }: { data: any }) {
               </div>
               <Badge className={weatherBadge.className}>{weatherBadge.label}</Badge>
             </div>
-            <div className="text-xs text-[#49636B] mt-1">{data.weather?.location}</div>
+            <div className="text-xs text-[#354F58] mt-1">{data.weather?.location}</div>
             <div className="flex items-end gap-3 mt-4">
               <div className="text-4xl font-extrabold text-forest tabular-nums">
                 {data.weather?.temperature_c}°C
               </div>
-              <div className="text-xs text-[#49636B] pb-1">
+              <div className="text-xs text-[#354F58] pb-1">
                 Kelembapan {data.weather?.humidity_pct}%
               </div>
             </div>
             <div className="text-xs font-semibold text-charcoal mt-2">
               {data.weather?.condition}
             </div>
-            <p className="text-xs text-[#3A5761] leading-relaxed mt-2 bg-white/60 p-3 rounded-xl border border-white/80">
+            <p className="text-xs text-[#2F4A54] leading-relaxed mt-2 bg-white/60 p-3 rounded-xl border border-white/80">
               {data.weather?.advisory}
             </p>
             <Button
@@ -422,7 +422,7 @@ function FarmerDashboard({ data }: { data: any }) {
                 ? "Hentikan Pelacakan Perangkat"
                 : "Aktifkan GPS Perangkat"}
             </Button>
-            <p className="text-[10px] text-[#49636B] mt-2">
+            <p className="text-[10px] text-[#354F58] mt-2">
               Izinkan lokasi untuk situs ini dan biarkan halaman terbuka. GPS hanya dipakai sementara; koordinat lahan tersimpan tidak diubah.
             </p>
             {devicePosition && (
@@ -439,7 +439,7 @@ function FarmerDashboard({ data }: { data: any }) {
               </p>
             )}
           </div>
-          <div className="mt-3 pt-2.5 border-t border-[#DCE8D3] space-y-0.5 text-[10px] text-[#55727d]">
+          <div className="mt-3 pt-2.5 border-t border-[#DCE8D3] space-y-0.5 text-[10px] text-[#3E5B65]">
             {devicePosition ? (
               <div className="font-mono">
                 GPS perangkat: {devicePosition.latitude.toFixed(4)}, {devicePosition.longitude.toFixed(4)}
@@ -482,7 +482,7 @@ function FarmerDashboard({ data }: { data: any }) {
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="text-sm font-bold text-charcoal truncate">{p.name}</div>
-                      <div className="text-xs text-[#49636B] mt-0.5">
+                      <div className="text-xs text-[#354F58] mt-0.5">
                         {p.area_hectares} ha • Est. Panen {formatDateID(p.estimated_harvest_date)}
                       </div>
                     </div>
@@ -525,7 +525,7 @@ function FarmerDashboard({ data }: { data: any }) {
                       <span className="font-mono text-xs font-bold text-forest">{po.po_number}</span>
                       <Badge className={st.className}>{st.label}</Badge>
                     </div>
-                    <div className="text-xs text-[#49636B] mt-1 truncate">
+                    <div className="text-xs text-[#354F58] mt-1 truncate">
                       {po.commodity} • {po.quantity_kg} kg @ {formatRupiah(po.offered_price_per_kg)}/kg
                     </div>
                   </div>
@@ -552,7 +552,7 @@ function FarmerDashboard({ data }: { data: any }) {
 function BuyerDashboard({ data }: { data: any }) {
   const k = data.kpis;
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 dashboard-card-surfaces">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: "Total PO Dibuat", value: k.total_po, icon: ClipboardList },
@@ -566,7 +566,7 @@ function BuyerDashboard({ data }: { data: any }) {
               <div className="w-9 h-9 rounded-xl bg-forest-50 text-forest flex items-center justify-center">
                 <Icon className="w-5 h-5" />
               </div>
-              <div className="text-xs text-[#49636B] mt-3">{item.label}</div>
+              <div className="text-xs text-[#354F58] mt-3">{item.label}</div>
               <div className="text-2xl font-extrabold text-charcoal tabular-nums mt-0.5">
                 {item.value}
               </div>
@@ -589,7 +589,7 @@ function BuyerDashboard({ data }: { data: any }) {
               <div key={po.id} className="p-3.5 rounded-xl border border-[#DCE8D3] flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div className="font-mono text-xs font-bold text-forest">{po.po_number}</div>
-                  <div className="text-xs text-[#49636B] mt-0.5">
+                  <div className="text-xs text-[#354F58] mt-0.5">
                     {po.commodity} • {po.quantity_kg} kg @ {formatRupiah(po.offered_price_per_kg)}/kg
                   </div>
                 </div>

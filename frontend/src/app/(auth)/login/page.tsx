@@ -156,7 +156,7 @@ export default function LoginPage() {
         {/* Right: Standard Login Form */}
         <Card className="md:col-span-6 p-7 flex flex-col justify-center">
           <h2 className="text-xl font-bold text-charcoal">Masuk ke Akun Anda</h2>
-          <p className="text-xs text-[#49636B] mt-1">
+          <p className="text-xs text-[#354F58] mt-1">
             Gunakan email dan kata sandi terdaftar untuk melanjutkan.
           </p>
 
@@ -193,7 +193,7 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <p className="text-xs text-center text-[#49636B] mt-6">
+          <p className="text-xs text-center text-[#354F58] mt-6">
             Belum memiliki akun?{" "}
             <Link href="/register" className="text-forest font-semibold hover:underline">
               Daftar di sini

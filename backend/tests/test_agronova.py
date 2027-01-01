@@ -400,6 +400,12 @@ def test_buyer_cannot_accept_purchase_order_but_can_submit_date_counteroffer_and
     farmer_projects = client.get("/api/v1/cultivation/projects?status=ALL", headers=farmer_headers).json()
     assert farmer_projects
     private_project_id = farmer_projects[0]["id"]
+    farmer_pdf = client.get("/api/v1/reports/export/pdf", headers=farmer_headers)
+    assert farmer_pdf.status_code == 200
+    assert b"LAPORAN KEUANGAN USAHA TANI" in farmer_pdf.content
+    assert b"TOTAL BIAYA OPERASIONAL" in farmer_pdf.content
+    assert b"PENDAPATAN KOTOR" in farmer_pdf.content
+    assert b"KOMPOSISI BIAYA" in farmer_pdf.content
     assert client.get(
         f"/api/v1/finances/projection/{private_project_id}",
         headers=headers,
@@ -413,6 +419,10 @@ def test_buyer_cannot_accept_purchase_order_but_can_submit_date_counteroffer_and
     pdf = client.get("/api/v1/reports/export/pdf", headers=headers)
     assert pdf.status_code == 200
     assert pdf.content.startswith(b"%PDF-1.4")
+    assert b"LAPORAN PEMBELIAN" in pdf.content
+    assert b"PERBANDINGAN KEUANGAN" in pdf.content
+    assert b"STATUS PURCHASE ORDER" in pdf.content
+    assert b"TOTAL PURCHASE ORDER" in pdf.content
 
 
 def test_ai_uses_explicit_commodity_project_instead_of_oldest_project(client: TestClient):
@@ -467,4 +477,27 @@ def test_export_helpers_generate_xlsx_with_chart_and_pdf():
     with ZipFile(BytesIO(workbook)) as archive:
         assert "xl/charts/chart1.xml" in archive.namelist()
         assert "Laba Bersih" in archive.read("xl/charts/chart1.xml").decode("utf-8")
-    assert build_pdf(headers, rows, "Laba Bersih", 1).startswith(b"%PDF-1.4")
+    pdf = build_pdf(
+        headers,
+        rows,
+        "Laba Bersih",
+        1,
+        summary=[("Laba Bersih", "Rp 1.200.000")],
+        chart_series=[("Laba", (0.24, 0.49, 0.35))],
+        chart_data=[("Padi", [1200000])],
+        column_widths=[397, 397],
+    )
+    assert pdf.startswith(b"%PDF-1.4")
+    assert b"RINCIAN DATA KEUANGAN" in pdf
+    assert b"Rp 1.200.000" in pdf
+
+    many_rows = [[f"Proyek-{index}", index] for index in range(35)]
+    multipage_pdf = build_pdf(
+        headers,
+        many_rows,
+        "Laba Bersih",
+        1,
+        column_widths=[397, 397],
+    )
+    assert b"/Count 3" in multipage_pdf
+    assert b"Proyek-34" in multipage_pdf
