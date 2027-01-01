@@ -53,7 +53,7 @@ export function AppShell({
   subtitle,
   children,
 }: {
-  title?: string;
+  title?: React.ReactNode;
   subtitle?: string;
   children: React.ReactNode;
 }) {
@@ -125,6 +125,7 @@ export function AppShell({
   }
 
   const navItems = user.role === "BUYER" ? BUYER_NAV : FARMER_NAV;
+  const isAiAssistantPage = pathname.replace(/\/+$/, "") === "/ai-assistant";
   const mobileItems = [
     navItems[0],
     navItems[1],
@@ -141,18 +142,17 @@ export function AppShell({
     <div className="min-h-screen flex">
       {/* Desktop Floating Liquid Glass Sidebar */}
       <aside className="hidden lg:flex flex-col w-64 m-3 rounded-[1.75rem] liquid-glass-sidebar text-white sticky top-3 h-[calc(100vh-1.5rem)] shrink-0 z-30">
-        <Link href="/dashboard" className="flex items-center gap-3 px-5 py-4 border-b border-white/10">
+        <Link
+          href="/dashboard"
+          className="flex items-center justify-center px-5 py-2 border-b border-white/10"
+        >
           <Image
-            src="/panganku-main-symbol.png"
+            src="/panganku-sidebar-logo.png"
             alt="PANGANKU"
-            width={40}
-            height={40}
-            className="h-10 w-10 shrink-0 object-contain"
+            width={3217}
+            height={837}
+            className="h-[50px] w-full translate-y-[2px] object-contain"
           />
-          <div className="min-w-0">
-            <div className="text-base font-extrabold tracking-tight leading-none">PANGANKU</div>
-            <div className="text-[10px] text-white/70 mt-1 font-medium">Pangan tumbuh bersama</div>
-          </div>
         </Link>
 
         <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
@@ -167,6 +167,7 @@ export function AppShell({
               <Link
                 key={item.href}
                 href={item.href}
+                aria-label={item.href === "/ai-assistant" ? "Asisten AI" : undefined}
                 className={cn(
                   "flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-medium transition-all duration-300 ease-out active:scale-[0.98]",
                   active
@@ -181,9 +182,29 @@ export function AppShell({
                   )}
                 </div>
                 <span className="truncate">{item.label}</span>
-                {item.href === "/ai-assistant" && !active && (
-                  <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded-full bg-skyfresh/20 text-skyfresh font-semibold">
-                    AI
+                {item.href === "/ai-assistant" && (
+                  <span className="relative ml-auto flex h-8 w-8 shrink-0 items-center justify-center">
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-0 rounded-full blur-md ${
+                        active ? "bg-amber-100/40" : "bg-limefresh/35"
+                      }`}
+                    />
+                    <Image
+                      src={
+                        active
+                          ? "/panganku-ai-sidebar-badge-active.png"
+                          : "/panganku-ai-sidebar-badge.png"
+                      }
+                      alt="Ikon Asisten AI"
+                      width={32}
+                      height={32}
+                      className={`relative h-8 w-8 rounded-md object-contain ${
+                        active
+                          ? "drop-shadow-[0_0_5px_rgba(132,255,102,0.45)]"
+                          : "drop-shadow-[0_0_4px_rgba(190,255,150,0.3)]"
+                      }`}
+                    />
                   </span>
                 )}
                 {isNotif && unreadCount > 0 && (
@@ -310,25 +331,27 @@ export function AppShell({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <Link
-              href="/ai-assistant"
-              className="inline-flex items-center gap-1.5 pl-1 pr-3.5 py-1 rounded-full liquid-btn-primary text-xs font-semibold"
-            >
-              <span className="relative flex h-8 w-8 shrink-0 items-center justify-center">
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-1 rounded-full bg-limefresh/55 blur-md"
-                />
-                <Image
-                  src="/panganku-ai-profile.jpg"
-                  alt="PANGANKU AI"
-                  width={32}
-                  height={32}
-                  className="relative h-8 w-8 rounded-full bg-white object-contain drop-shadow-lg"
-                />
-              </span>
-              <span className="hidden sm:inline">Tanya PANGANKU AI</span>
-            </Link>
+            {!isAiAssistantPage && (
+              <Link
+                href="/ai-assistant"
+                className="inline-flex items-center gap-1.5 pl-1 pr-3.5 py-1 rounded-full liquid-btn-primary text-xs font-semibold"
+              >
+                <span className="relative flex h-8 w-8 shrink-0 items-center justify-center">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-1 rounded-full bg-limefresh/55 blur-md"
+                  />
+                  <Image
+                    src="/panganku-ai-profile.jpg"
+                    alt="PANGANKU AI"
+                    width={32}
+                    height={32}
+                    className="relative h-8 w-8 rounded-full bg-white object-contain drop-shadow-lg"
+                  />
+                </span>
+                <span className="hidden sm:inline">Tanya PANGANKU AI</span>
+              </Link>
+            )}
             <Link
               href="/notifications"
               aria-label="Notifikasi"

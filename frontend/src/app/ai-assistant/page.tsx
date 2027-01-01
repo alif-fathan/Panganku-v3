@@ -268,11 +268,23 @@ function renderAssistantMarkdown(content: string) {
   return <div className="space-y-2">{blocks}</div>;
 }
 
+function AIAssistantHeaderLogo() {
+  return (
+    <Image
+      src="/panganku-ai-wordmark-dark.png"
+      alt="PANGANKU AI"
+      width={1735}
+      height={417}
+      className="h-[57px] w-auto max-w-full object-contain"
+    />
+  );
+}
+
 export default function AIAssistantPage() {
   return (
     <Suspense
       fallback={
-        <AppShell title="PANGANKU AI — Asisten Bisnis Pertanian">
+        <AppShell title={<AIAssistantHeaderLogo />}>
           <Card className="p-8 text-center text-sm text-[#49636B]">Memuat workspace AI...</Card>
         </AppShell>
       }
@@ -415,7 +427,7 @@ function AIAssistantContent() {
 
   return (
     <AppShell
-      title="PANGANKU AI — Asisten Bisnis Pertanian"
+      title={<AIAssistantHeaderLogo />}
       subtitle={
         isBuyer
           ? "Evaluasi harga PO dibanding pasar, pantau pesanan & pasokan komoditas, cuaca sentra produksi, dan berita pangan terkini."
