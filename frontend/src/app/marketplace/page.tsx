@@ -124,10 +124,10 @@ export default function MarketplacePage() {
                       </span>
                       <Badge className={dt.className}>{dt.label}</Badge>
                     </div>
-                    <div className="text-[11px] text-[#354F58] mt-0.5 truncate">
+                    <div className="text-[11px] text-[#2D4852] mt-0.5 truncate">
                       {p.location}
                     </div>
-                    <div className="text-[10px] text-[#4F6972] mt-1 truncate">
+                    <div className="text-[10px] text-[#405B65] mt-1 truncate">
                       {p.source} • {formatDateID(p.recorded_at)}
                     </div>
                   </div>
@@ -155,7 +155,7 @@ export default function MarketplacePage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
             <div className="relative flex-1 max-w-xs">
-              <Search className="w-4 h-4 text-[#405B65] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#354F58] absolute left-3 top-1/2 -translate-y-1/2" />
               <Input
                 placeholder="Cari PO, komoditas, atau lokasi..."
                 className="pl-9 py-2 text-xs"
@@ -216,19 +216,19 @@ export default function MarketplacePage() {
                       <h3 className="text-base font-bold text-charcoal mt-1">
                         {o.commodity} ({o.quantity_kg} kg)
                       </h3>
-                      <div className="text-xs text-[#354F58] mt-0.5">{o.buyer_name}</div>
+                      <div className="text-xs text-[#2D4852] mt-0.5">{o.buyer_name}</div>
                     </div>
                     <div className="text-right">
                       <div className="text-lg font-extrabold text-forest tabular-nums">
                         {formatRupiah(o.offered_price_per_kg)}/kg
                       </div>
-                      <div className="text-[11px] text-[#354F58] tabular-nums">
+                      <div className="text-[11px] text-[#2D4852] tabular-nums">
                         Total {formatRupiah(o.total_value)}
                       </div>
                     </div>
                   </div>
 
-                  <div className="text-xs text-[#354F58] space-y-1.5 bg-warmbg p-3 rounded-xl border border-[#DCE8D3]">
+                  <div className="text-xs text-[#2D4852] space-y-1.5 bg-warmbg p-3 rounded-xl border border-[#DCE8D3]">
                     <div className="flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5 text-forest" />
                       <span>{o.delivery_location}</span>

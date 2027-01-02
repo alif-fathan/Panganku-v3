@@ -152,7 +152,7 @@ function CultivationDetailContent() {
     return (
       <AppShell title="Detail Proyek Budidaya">
         <Card className="p-6 space-y-3">
-          <p className="text-sm text-[#354F58]">
+          <p className="text-sm text-[#2D4852]">
             ID proyek budidaya tidak ditemukan pada alamat halaman.
           </p>
           <Link href="/cultivation">
@@ -227,20 +227,20 @@ function CultivationDetailContent() {
         {/* Summary KPIs */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <Card className="p-4">
-            <div className="text-xs text-[#354F58]">Status Proyek</div>
+            <div className="text-xs text-[#2D4852]">Status Proyek</div>
             <div className="mt-2">
               <Badge className={st.className}>{st.label}</Badge>
             </div>
-            <div className="text-xs text-[#354F58] mt-2">
+            <div className="text-xs text-[#2D4852] mt-2">
               Progres: <strong className="text-forest">{project.progress_percent}%</strong>
             </div>
           </Card>
           <Card className="p-4">
-            <div className="text-xs text-[#354F58]">Estimasi Panen</div>
+            <div className="text-xs text-[#2D4852]">Estimasi Panen</div>
             <div className="text-lg font-extrabold text-charcoal mt-1">
               {formatDateID(project.estimated_harvest_date)}
             </div>
-            <div className="text-xs text-[#354F58] mt-0.5">
+            <div className="text-xs text-[#2D4852] mt-0.5">
               Target {project.financials?.expected_yield_kg ?? project.estimated_yield_kg} kg
               {project.financials?.active_risk_count > 0 && (
                 <span className="block text-amber-700">
@@ -250,20 +250,20 @@ function CultivationDetailContent() {
             </div>
           </Card>
           <Card className="p-4">
-            <div className="text-xs text-[#354F58]">Biaya / Harga Impas</div>
+            <div className="text-xs text-[#2D4852]">Biaya / Harga Impas</div>
             <div className="text-lg font-extrabold text-charcoal tabular-nums mt-1">
               {formatRupiah(project.financials?.break_even_price)}/kg
             </div>
-            <div className="text-xs text-[#354F58] mt-0.5">
+            <div className="text-xs text-[#2D4852] mt-0.5">
               Total {formatRupiah(project.financials?.total_costs)}
             </div>
           </Card>
           <Card className="p-4 liquid-glass-dark text-white">
-            <div className="text-xs text-white/75">Estimasi Laba Bersih</div>
+            <div className="text-xs text-white/90">Estimasi Laba Bersih</div>
             <div className="text-lg font-extrabold text-limefresh tabular-nums mt-1">
               {formatRupiah(project.financials?.net_profit)}
             </div>
-            <div className="text-xs text-white/70 mt-0.5">
+            <div className="text-xs text-white/85 mt-0.5">
               Margin {project.financials?.profit_margin_pct}%
             </div>
           </Card>
@@ -276,7 +276,7 @@ function CultivationDetailContent() {
               <h2 className="text-sm font-bold text-charcoal">
                 Timeline Budidaya Interaktif (8 Tahap)
               </h2>
-              <p className="text-xs text-[#354F58]">
+              <p className="text-xs text-[#2D4852]">
                 Ubah tanggal tanam untuk menghitung ulang jadwal dan perkiraan tanggal panen secara otomatis.
               </p>
             </div>
@@ -329,7 +329,7 @@ function CultivationDetailContent() {
                     ) : null}
                   </div>
                   <div className="text-sm font-bold text-charcoal">{s.stage_name}</div>
-                  <div className="text-[11px] text-[#354F58] mt-1">
+                  <div className="text-[11px] text-[#2D4852] mt-1">
                     {formatDateID(s.planned_start_date)} – {formatDateID(s.planned_end_date)}
                   </div>
                   <div className="mt-3">
@@ -364,7 +364,7 @@ function CultivationDetailContent() {
                 <h2 className="text-sm font-bold text-charcoal">
                   Riwayat Monitoring Kondisi Tanaman
                 </h2>
-                <p className="text-[11px] text-[#354F58]">
+                <p className="text-[11px] text-[#2D4852]">
                   Catatan risiko akan menyesuaikan estimasi hasil panen & memberi notifikasi penyesuaian harga.
                 </p>
               </div>
@@ -374,7 +374,7 @@ function CultivationDetailContent() {
             </div>
             <div className="space-y-3">
               {(project.monitoring_records || []).length === 0 ? (
-                <p className="text-xs text-[#354F58] py-4">
+                <p className="text-xs text-[#2D4852] py-4">
                   Belum ada laporan monitoring untuk proyek ini.
                 </p>
               ) : (
@@ -390,7 +390,7 @@ function CultivationDetailContent() {
                           <span className="text-xs font-bold text-charcoal">
                             {formatDateID(m.recorded_date)}
                           </span>
-                          <span className="text-xs text-[#354F58]">• Fase {m.growth_stage}</span>
+                          <span className="text-xs text-[#2D4852]">• Fase {m.growth_stage}</span>
                         </div>
                         <Badge className={cs.className}>{cs.label}</Badge>
                       </div>
@@ -400,7 +400,7 @@ function CultivationDetailContent() {
                           <span>{m.pest_or_disease}</span>
                         </div>
                       )}
-                      {m.notes && <p className="text-xs text-[#2B4650]">{m.notes}</p>}
+                      {m.notes && <p className="text-xs text-[#1D3741]">{m.notes}</p>}
                       {m.recommended_action && (
                         <p className="text-[11px] text-forest bg-forest-50 border border-forest-100 rounded-lg p-2.5">
                           <strong>Saran awal:</strong> {m.recommended_action}
@@ -450,7 +450,7 @@ function CultivationDetailContent() {
                         </div>
                       )}
                       {(m.resolution_history || []).length > 0 && (
-                        <div className="space-y-1 text-[10px] text-[#354F58]">
+                        <div className="space-y-1 text-[10px] text-[#2D4852]">
                           {(m.resolution_history || []).map((step: any) => (
                             <p key={`${m.id}-${step.stage}`}>
                               <strong>{step.stage === "CHECK" ? "Pengecekan" : step.stage === "TREATMENT" ? "Pengobatan" : "Cek ulang"}:</strong> {step.notes}
@@ -477,10 +477,10 @@ function CultivationDetailContent() {
                 {project.weather?.temperature_c}°C
               </div>
               <div className="text-xs font-semibold">{project.weather?.condition}</div>
-              <p className="text-xs text-[#354F58] leading-relaxed">
+              <p className="text-xs text-[#2D4852] leading-relaxed">
                 {project.weather?.advisory}
               </p>
-              <div className="text-[10px] text-[#405B65] border-t pt-2">
+              <div className="text-[10px] text-[#354F58] border-t pt-2">
                 {project.weather?.source}
               </div>
             </Card>
@@ -494,7 +494,7 @@ function CultivationDetailContent() {
                       <span>{e.estimated_yield_kg} kg</span>
                       <span className="text-forest">{formatRupiah(e.estimated_profit)}</span>
                     </div>
-                    <div className="text-[11px] text-[#354F58] mt-0.5">{e.reason}</div>
+                    <div className="text-[11px] text-[#2D4852] mt-0.5">{e.reason}</div>
                   </div>
                 ))}
               </div>
@@ -578,7 +578,7 @@ function CultivationDetailContent() {
                 value={monForm.yield_impact_pct}
                 onChange={(e) => setMonForm({ ...monForm, yield_impact_pct: e.target.value })}
               />
-              <p className="text-[10px] text-[#354F58] mt-1">
+              <p className="text-[10px] text-[#2D4852] mt-1">
                 Nilai negatif mengurangi estimasi hasil. Default: -5% untuk perhatian, -12% untuk potensi risiko.
               </p>
             </div>

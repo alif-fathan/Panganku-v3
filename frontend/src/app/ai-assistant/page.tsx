@@ -92,7 +92,7 @@ function renderInlineMarkdown(text: string) {
     }
     if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
       return (
-        <em key={index} className="italic text-[#233E48]">
+        <em key={index} className="italic text-[#1D3741]">
           {part.slice(1, -1)}
         </em>
       );
@@ -150,7 +150,7 @@ function renderAssistantMarkdown(content: string) {
       blocks.push(
         <blockquote
           key={`bq-${i}`}
-          className="border-l-2 border-agro bg-forest-50/70 pl-3 py-1.5 rounded-r-lg text-[#233E48]"
+          className="border-l-2 border-agro bg-forest-50/70 pl-3 py-1.5 rounded-r-lg text-[#1D3741]"
         >
           {quoteLines.map((ql, idx) => (
             <p key={idx} className="leading-relaxed">
@@ -285,7 +285,7 @@ export default function AIAssistantPage() {
     <Suspense
       fallback={
         <AppShell title={<AIAssistantHeaderLogo />}>
-          <Card className="p-8 text-center text-sm text-[#354F58]">Memuat workspace AI...</Card>
+          <Card className="p-8 text-center text-sm text-[#2D4852]">Memuat workspace AI...</Card>
         </AppShell>
       }
     >
@@ -528,7 +528,7 @@ function AIAssistantContent() {
                     ? "Siap Membantu Analisis Pembelian & Pasokan Anda"
                     : "Siap Menganalisis Masalah Bisnis Pertanian Anda"}
                 </h3>
-                <p className="text-xs text-[#2F4A54] max-w-md mx-auto leading-relaxed">
+                <p className="text-xs text-[#253F49] max-w-md mx-auto leading-relaxed">
                   {isBuyer
                     ? "Pilih contoh pertanyaan pembeli di atas, atau klik Tanya AI dari kartu PO / Marketplace untuk mengevaluasi harga pasar dan pasokan."
                     : "Klik tombol Tanya AI langsung dari kartu PO, Proyek, atau Marketplace — atau ketik pertanyaan di bawah."}
@@ -577,7 +577,7 @@ function AIAssistantContent() {
                               <div className="text-[11px] font-semibold text-charcoal leading-snug">
                                 {article.title}
                               </div>
-                              <div className="text-[10px] text-[#354F58] mt-1">
+                              <div className="text-[10px] text-[#2D4852] mt-1">
                                 Sumber: {article.source || "Google News"}
                               </div>
                             </a>
@@ -589,7 +589,7 @@ function AIAssistantContent() {
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2 border-t border-[#DCE8D3]">
                         {m.structured_data.metrics.map((met) => (
                           <div key={met.label} className="bg-warmbg/80 rounded-xl p-2.5 border border-[#DCE8D3]">
-                            <div className="text-[10px] text-[#354F58]">{met.label}</div>
+                            <div className="text-[10px] text-[#2D4852]">{met.label}</div>
                             <div className="text-xs font-extrabold text-forest tabular-nums mt-0.5">
                               {met.value}
                             </div>
@@ -646,7 +646,7 @@ function AIAssistantContent() {
               Gerbang Persetujuan Manusia (Human-in-the-Loop)
             </h3>
             {approvals.length === 0 ? (
-              <Card className="p-4 text-xs text-[#354F58]">
+              <Card className="p-4 text-xs text-[#2D4852]">
                 Belum ada permintaan persetujuan tertunda. Tanyakan analisis PO atau ajukan aksi kritis agar sistem menyiapkan kartu persetujuan di sini.
               </Card>
             ) : (
@@ -698,25 +698,25 @@ function AIAssistantContent() {
                     {a.financial_impact && Object.keys(a.financial_impact).length > 0 && (
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                         <div className="bg-white/80 rounded-lg p-2.5 border border-[#DCE8D3]">
-                          <span className="text-[10px] text-[#354F58] block">Pendapatan</span>
+                          <span className="text-[10px] text-[#2D4852] block">Pendapatan</span>
                           <span className="font-bold">
                             {formatRupiah(a.financial_impact.gross_revenue)}
                           </span>
                         </div>
                         <div className="bg-white/80 rounded-lg p-2.5 border border-[#DCE8D3]">
-                          <span className="text-[10px] text-[#354F58] block">Biaya</span>
+                          <span className="text-[10px] text-[#2D4852] block">Biaya</span>
                           <span className="font-bold">
                             {formatRupiah(a.financial_impact.total_costs)}
                           </span>
                         </div>
                         <div className="bg-white/80 rounded-lg p-2.5 border border-[#DCE8D3]">
-                          <span className="text-[10px] text-[#354F58] block">Laba Bersih</span>
+                          <span className="text-[10px] text-[#2D4852] block">Laba Bersih</span>
                           <span className="font-bold text-forest">
                             {formatRupiah(a.financial_impact.net_profit)}
                           </span>
                         </div>
                         <div className="bg-white/80 rounded-lg p-2.5 border border-[#DCE8D3]">
-                          <span className="text-[10px] text-[#354F58] block">Margin</span>
+                          <span className="text-[10px] text-[#2D4852] block">Margin</span>
                           <span className="font-bold text-forest">
                             {a.financial_impact.profit_margin_pct}%
                           </span>
@@ -779,12 +779,12 @@ function AIAssistantContent() {
               {logs.length} langkah
             </Badge>
           </div>
-          <p className="text-[11px] text-[#354F58]">
+          <p className="text-[11px] text-[#2D4852]">
             Menampilkan pemanggilan tool nyata ke backend FastAPI beserta input/output JSON asli.
           </p>
 
           {logs.length === 0 ? (
-            <div className="text-xs text-[#405B65] bg-white/50 border border-dashed border-[#C0D6B6] rounded-xl p-6 text-center">
+            <div className="text-xs text-[#354F58] bg-white/50 border border-dashed border-[#C0D6B6] rounded-xl p-6 text-center">
               Kirim pertanyaan ke PANGANKU AI untuk melihat analisis dan sumber data yang digunakan.
             </div>
           ) : (
@@ -819,7 +819,7 @@ function AIAssistantContent() {
                         <div className="font-semibold text-charcoal leading-snug">
                           {log.step_order}. {log.step_name}
                         </div>
-                        <div className="flex items-center gap-2 mt-1 text-[10px] text-[#354F58]">
+                        <div className="flex items-center gap-2 mt-1 text-[10px] text-[#2D4852]">
                           {log.tool_name && (
                             <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-[#DCE8D3]">
                               {log.tool_name}
@@ -831,22 +831,22 @@ function AIAssistantContent() {
                         </div>
                       </div>
                       {expanded ? (
-                        <ChevronDown className="w-3.5 h-3.5 text-[#405B65] shrink-0" />
+                        <ChevronDown className="w-3.5 h-3.5 text-[#354F58] shrink-0" />
                       ) : (
-                        <ChevronRight className="w-3.5 h-3.5 text-[#405B65] shrink-0" />
+                        <ChevronRight className="w-3.5 h-3.5 text-[#354F58] shrink-0" />
                       )}
                     </button>
 
                     {expanded && (
                       <div className="mt-2.5 pt-2 border-t border-[#DCE8D3] space-y-2">
                         <div>
-                          <div className="text-[10px] font-bold text-[#354F58]">INPUT:</div>
+                          <div className="text-[10px] font-bold text-[#2D4852]">INPUT:</div>
                           <pre className="text-[10px] font-mono bg-white p-2 rounded-lg border overflow-x-auto max-h-28">
                             {JSON.stringify(log.tool_input, null, 2)}
                           </pre>
                         </div>
                         <div>
-                          <div className="text-[10px] font-bold text-[#354F58]">OUTPUT:</div>
+                          <div className="text-[10px] font-bold text-[#2D4852]">OUTPUT:</div>
                           <pre className="text-[10px] font-mono bg-white p-2 rounded-lg border overflow-x-auto max-h-40">
                             {JSON.stringify(log.tool_output, null, 2)}
                           </pre>

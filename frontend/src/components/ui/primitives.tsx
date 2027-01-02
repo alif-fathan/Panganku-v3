@@ -92,7 +92,7 @@ export const Input = React.forwardRef<
   <input
     ref={ref}
     className={cn(
-      "w-full rounded-xl liquid-glass-input px-3.5 py-2.5 text-sm text-charcoal placeholder:text-[#405B65] focus:outline-none",
+      "w-full rounded-xl liquid-glass-input px-3.5 py-2.5 text-sm text-charcoal placeholder:text-[#354F58] focus:outline-none",
       className
     )}
     {...props}
@@ -122,7 +122,7 @@ export const Textarea = React.forwardRef<
   <textarea
     ref={ref}
     className={cn(
-      "w-full rounded-xl liquid-glass-input px-3.5 py-2.5 text-sm text-charcoal placeholder:text-[#405B65] focus:outline-none",
+      "w-full rounded-xl liquid-glass-input px-3.5 py-2.5 text-sm text-charcoal placeholder:text-[#354F58] focus:outline-none",
       className
     )}
     {...props}
@@ -158,13 +158,13 @@ export function Modal({
           <div>
             <h3 className="text-base font-bold text-charcoal">{title}</h3>
             {subtitle && (
-              <p className="text-xs text-[#354F58] mt-0.5">{subtitle}</p>
+              <p className="text-xs text-[#2D4852] mt-0.5">{subtitle}</p>
             )}
           </div>
           <button
             onClick={onClose}
             aria-label="Tutup"
-            className="p-1.5 rounded-full text-[#354F58] hover:bg-white/70 hover:text-forest transition active:scale-95"
+            className="p-1.5 rounded-full text-[#2D4852] hover:bg-white/70 hover:text-forest transition active:scale-95"
           >
             <X className="w-4 h-4" />
           </button>
@@ -178,7 +178,7 @@ export function Modal({
 export function TooltipInfo({ text }: { text: string }) {
   return (
     <span className="relative group inline-flex items-center ml-1 cursor-help">
-      <Info className="w-3.5 h-3.5 text-[#405B65]" />
+      <Info className="w-3.5 h-3.5 text-[#354F58]" />
       <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-200 absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 rounded-xl liquid-glass-dark text-white text-[11px] leading-relaxed p-2.5 z-40">
         {text}
       </span>
@@ -214,7 +214,7 @@ export function EmptyState({
         <Icon className="w-6 h-6" />
       </div>
       <h4 className="text-sm font-bold text-charcoal">{title}</h4>
-      <p className="text-xs text-[#354F58] mt-1 max-w-sm leading-relaxed">
+      <p className="text-xs text-[#2D4852] mt-1 max-w-sm leading-relaxed">
         {description}
       </p>
       {action && <div className="mt-4">{action}</div>}

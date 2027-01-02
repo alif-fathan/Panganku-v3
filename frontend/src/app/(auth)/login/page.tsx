@@ -101,7 +101,7 @@ export default function LoginPage() {
             <h1 className="text-2xl font-extrabold leading-tight">
               Mulai Demo Tanpa Registrasi
             </h1>
-            <p className="text-xs text-white/75 mt-2 leading-relaxed">
+            <p className="text-xs text-white/90 mt-2 leading-relaxed">
               Jelajahi seluruh fitur manajemen budidaya cabai, kalkulasi biaya,
               Purchase Order (`PO-2026-004`), eksekusi tool AI, dan persetujuan
               manusia secara langsung dengan data deterministik terisolasi.
@@ -138,7 +138,7 @@ export default function LoginPage() {
                     <div className="text-sm font-bold">
                       {demoLoading === "BUYER" ? "Memuat Pembeli..." : "Mulai Demo Pembeli"}
                     </div>
-                    <div className="text-[11px] text-white/70">
+                    <div className="text-[11px] text-white/85">
                       PT Segar Nusantara • demo.pembeli@panganku.id
                     </div>
                   </div>
@@ -148,7 +148,7 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <p className="text-[10px] text-white/55 mt-6">
+          <p className="text-[10px] text-white/80 mt-6">
             Dataset demo dapat direset kapan saja melalui halaman Pengaturan.
           </p>
         </Card>
@@ -156,7 +156,7 @@ export default function LoginPage() {
         {/* Right: Standard Login Form */}
         <Card className="md:col-span-6 p-7 flex flex-col justify-center">
           <h2 className="text-xl font-bold text-charcoal">Masuk ke Akun Anda</h2>
-          <p className="text-xs text-[#354F58] mt-1">
+          <p className="text-xs text-[#2D4852] mt-1">
             Gunakan email dan kata sandi terdaftar untuk melanjutkan.
           </p>
 
@@ -193,7 +193,7 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <p className="text-xs text-center text-[#354F58] mt-6">
+          <p className="text-xs text-center text-[#2D4852] mt-6">
             Belum memiliki akun?{" "}
             <Link href="/register" className="text-forest font-semibold hover:underline">
               Daftar di sini

@@ -69,7 +69,7 @@ export default function HomePage() {
               height={50}
               className="h-[50px] w-[190px] object-contain"
             />
-            <span className="text-[10px] text-[#354F58] font-medium">
+            <span className="text-[10px] text-[#2D4852] font-medium">
               Agricultural Business Intelligence
             </span>
           </Link>
@@ -96,7 +96,7 @@ export default function HomePage() {
               Growing with Data,{" "}
               <span className="text-agro">Harvesting with Certainty.</span>
             </h1>
-            <p className="text-base sm:text-lg text-[#2B4650] leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-[#1D3741] leading-relaxed max-w-2xl">
               PANGANKU membantu petani merencanakan biaya operasional, memantau
               kondisi tanaman cabai, menganalisis harga pasar, dan mengelola{" "}
               <strong>Purchase Order (PO)</strong> bersama agen AI yang dapat
@@ -128,7 +128,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs text-[#354F58]">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs text-[#2D4852]">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-agro" /> 24 Backend AI Tools Nyata
               </span>
@@ -160,21 +160,21 @@ export default function HomePage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl bg-white/10 p-3.5">
-                  <div className="text-[11px] text-white/70">Harga Ditawarkan</div>
+                  <div className="text-[11px] text-white/85">Harga Ditawarkan</div>
                   <div className="text-lg font-bold tabular-nums mt-0.5">Rp25.000/kg</div>
                 </div>
                 <div className="rounded-xl bg-white/10 p-3.5">
-                  <div className="text-[11px] text-white/70">Biaya Produksi (BEP)</div>
+                  <div className="text-[11px] text-white/85">Biaya Produksi (BEP)</div>
                   <div className="text-lg font-bold tabular-nums mt-0.5">Rp21.000/kg</div>
                 </div>
                 <div className="rounded-xl bg-white/10 p-3.5">
-                  <div className="text-[11px] text-white/70">Laba Bersih Estimasi</div>
+                  <div className="text-[11px] text-white/85">Laba Bersih Estimasi</div>
                   <div className="text-lg font-bold text-limefresh tabular-nums mt-0.5">
                     Rp2.000.000
                   </div>
                 </div>
                 <div className="rounded-xl bg-white/10 p-3.5">
-                  <div className="text-[11px] text-white/70">Margin Keuntungan</div>
+                  <div className="text-[11px] text-white/85">Margin Keuntungan</div>
                   <div className="text-lg font-bold text-limefresh tabular-nums mt-0.5">
                     16,0%
                   </div>
@@ -189,7 +189,7 @@ export default function HomePage() {
                   <em>Setujui</em>.
                 </span>
               </div>
-              <div className="text-[10px] text-white/55">
+              <div className="text-[10px] text-white/80">
                 *Angka di atas adalah ilustrasi skenario demo deterministik PANGANKU.
               </div>
             </Card>
@@ -219,7 +219,7 @@ export default function HomePage() {
             <h2 className="text-2xl font-extrabold text-charcoal">
               Satu Ekosistem Bisnis Pertanian dari Tanam hingga Kirim
             </h2>
-            <p className="text-sm text-[#354F58] mt-2">
+            <p className="text-sm text-[#2D4852] mt-2">
               Menyatukan perhitungan biaya, monitoring tanaman, perbandingan harga pasar,
               negosiasi PO, dan keputusan berbantuan AI.
             </p>
@@ -233,12 +233,12 @@ export default function HomePage() {
                     <div className="w-9 h-9 rounded-xl bg-forest-50 text-forest flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-xs font-mono font-bold text-[#49636B]">
+                    <span className="text-xs font-mono font-bold text-[#354F58]">
                       0{idx + 1}
                     </span>
                   </div>
                   <h3 className="text-sm font-bold text-charcoal">{s.title}</h3>
-                  <p className="text-xs text-[#354F58] mt-1.5 leading-relaxed">
+                  <p className="text-xs text-[#2D4852] mt-1.5 leading-relaxed">
                     {s.desc}
                   </p>
                 </Card>
@@ -258,7 +258,7 @@ export default function HomePage() {
                 <strong className="font-extrabold">PANGANKU</strong> — Tech League GDG on Campus IPB University 2026
               </span>
             </div>
-            <div className="text-center sm:text-right font-medium text-[#2B4650]">
+            <div className="text-center sm:text-right font-medium text-[#1D3741]">
               Menggunakan data sintetis/contoh untuk demonstrasi & evaluasi.
             </div>
           </div>

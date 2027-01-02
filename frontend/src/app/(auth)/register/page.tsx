@@ -73,7 +73,7 @@ export default function RegisterPage() {
               </span>
             </Link>
             <h1 className="text-xl font-bold text-charcoal">Daftar Akun Baru</h1>
-            <p className="text-xs text-[#354F58] mt-1">
+            <p className="text-xs text-[#2D4852] mt-1">
               Pilih peran Anda untuk pengalaman manajemen bisnis pertanian yang sesuai.
             </p>
           </div>
@@ -142,7 +142,7 @@ export default function RegisterPage() {
           </Button>
         </form>
 
-        <p className="text-xs text-center text-[#354F58] mt-5">
+        <p className="text-xs text-center text-[#2D4852] mt-5">
           Sudah punya akun?{" "}
           <Link href="/login" className="text-forest font-semibold hover:underline">
             Masuk di sini

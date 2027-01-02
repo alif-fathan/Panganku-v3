@@ -193,7 +193,7 @@ export default function PurchaseOrdersPage() {
                       <h3 className="text-base font-bold text-charcoal mt-1">
                         {po.commodity} — {po.quantity_kg} kg
                       </h3>
-                      <div className="text-xs text-[#354F58]">
+                      <div className="text-xs text-[#2D4852]">
                         Pembeli: {po.buyer_name}
                       </div>
                     </div>
@@ -201,19 +201,19 @@ export default function PurchaseOrdersPage() {
                       <div className="text-lg font-extrabold text-forest tabular-nums">
                         {formatRupiah(po.agreed_price_per_kg || po.offered_price_per_kg)}/kg
                       </div>
-                      <div className="text-[11px] text-[#354F58] tabular-nums">
+                      <div className="text-[11px] text-[#2D4852] tabular-nums">
                         Nilai: {formatRupiah(po.total_value)}
                       </div>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-xs text-[#354F58] bg-warmbg p-3 rounded-xl border border-[#DCE8D3]">
+                  <div className="grid grid-cols-2 gap-2 text-xs text-[#2D4852] bg-warmbg p-3 rounded-xl border border-[#DCE8D3]">
                     <div>
-                      <span className="block text-[10px] text-[#405B65]">Tujuan Kirim</span>
+                      <span className="block text-[10px] text-[#354F58]">Tujuan Kirim</span>
                       <span className="font-medium text-charcoal">{po.delivery_location}</span>
                     </div>
                     <div>
-                      <span className="block text-[10px] text-[#405B65]">Target Kirim</span>
+                      <span className="block text-[10px] text-[#354F58]">Target Kirim</span>
                       <span className="font-medium text-charcoal">
                         {formatDateID(po.expected_delivery_date)}
                       </span>
@@ -333,11 +333,11 @@ export default function PurchaseOrdersPage() {
           <div className="space-y-5 text-xs">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div className="p-3 rounded-xl bg-warmbg border border-[#DCE8D3]">
-                <span className="text-[#354F58] block">Kuantitas</span>
+                <span className="text-[#2D4852] block">Kuantitas</span>
                 <span className="font-bold text-sm">{poDetail.quantity_kg} kg</span>
               </div>
               <div className="p-3 rounded-xl bg-warmbg border border-[#DCE8D3]">
-                <span className="text-[#354F58] block">Harga Penawaran</span>
+                <span className="text-[#2D4852] block">Harga Penawaran</span>
                 <span className="font-bold text-sm">
                   {formatRupiah(poDetail.offered_price_per_kg)}/kg
                 </span>
@@ -355,19 +355,19 @@ export default function PurchaseOrdersPage() {
                 <div className="font-bold text-sm">Dampak Finansial ke Proyek Tertaut</div>
                 <div className="grid grid-cols-3 gap-3">
                   <div>
-                    <span className="text-white/70 block">Biaya Tercatat</span>
+                    <span className="text-white/85 block">Biaya Tercatat</span>
                     <span className="font-bold">
                       {formatRupiah(poDetail.financial_impact.total_costs)}
                     </span>
                   </div>
                   <div>
-                    <span className="text-white/70 block">Harga Impas</span>
+                    <span className="text-white/85 block">Harga Impas</span>
                     <span className="font-bold">
                       {formatRupiah(poDetail.financial_impact.break_even_price)}/kg
                     </span>
                   </div>
                   <div>
-                    <span className="text-white/70 block">Est. Laba Bersih</span>
+                    <span className="text-white/85 block">Est. Laba Bersih</span>
                     <span className="font-bold text-limefresh">
                       {formatRupiah(poDetail.financial_impact.net_profit)}
                     </span>
@@ -393,7 +393,7 @@ export default function PurchaseOrdersPage() {
             <div>
               <h4 className="font-bold text-charcoal mb-2">Riwayat Negosiasi</h4>
               {(poDetail.negotiations || []).length === 0 ? (
-                <p className="text-[#354F58]">Belum ada riwayat negosiasi.</p>
+                <p className="text-[#2D4852]">Belum ada riwayat negosiasi.</p>
               ) : (
                 <div className="space-y-2">
                   {poDetail.negotiations.map((n: any) => (
@@ -404,9 +404,9 @@ export default function PurchaseOrdersPage() {
                           {formatRupiah(n.proposed_price_per_kg)}/kg • {n.proposed_quantity_kg} kg
                         </span>
                       </div>
-                      <p className="text-[#2B4650] mt-1">{n.message}</p>
+                      <p className="text-[#1D3741] mt-1">{n.message}</p>
                       {n.proposed_delivery_date && (
-                        <p className="text-[11px] text-[#354F58] mt-1">
+                        <p className="text-[11px] text-[#2D4852] mt-1">
                           Usulan target kirim: {formatDateID(n.proposed_delivery_date)}
                         </p>
                       )}

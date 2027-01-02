@@ -165,17 +165,17 @@ export default function CultivationPage() {
                   <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div className="grid grid-cols-2 gap-3 text-xs">
                       <div>
-                        <span className="text-[#354F58] block">Luas Lahan</span>
+                        <span className="text-[#2D4852] block">Luas Lahan</span>
                         <span className="font-bold text-charcoal">{p.area_hectares} ha</span>
                       </div>
                       <div>
-                        <span className="text-[#354F58] block">Est. Hasil Panen</span>
+                        <span className="text-[#2D4852] block">Est. Hasil Panen</span>
                         <span className="font-bold text-charcoal">
                           {p.actual_yield_kg || p.estimated_yield_kg} kg
                         </span>
                       </div>
                       <div>
-                        <span className="text-[#354F58] block flex items-center gap-1">
+                        <span className="text-[#2D4852] block flex items-center gap-1">
                           <Calendar className="w-3 h-3" /> Tanam
                         </span>
                         <span className="font-semibold text-charcoal">
@@ -183,7 +183,7 @@ export default function CultivationPage() {
                         </span>
                       </div>
                       <div>
-                        <span className="text-[#354F58] block">Est. Panen</span>
+                        <span className="text-[#2D4852] block">Est. Panen</span>
                         <span className="font-semibold text-charcoal">
                           {formatDateID(p.estimated_harvest_date)}
                         </span>
@@ -192,7 +192,7 @@ export default function CultivationPage() {
 
                     <div>
                       <div className="flex justify-between text-[11px] mb-1">
-                        <span className="text-[#354F58] font-medium">Progres Budidaya</span>
+                        <span className="text-[#2D4852] font-medium">Progres Budidaya</span>
                         <span className="font-mono font-bold text-forest">
                           {p.progress_percent}%
                         </span>
@@ -207,7 +207,7 @@ export default function CultivationPage() {
 
                     <div className="flex items-center justify-between pt-3 border-t border-[#DCE8D3] text-xs">
                       <div>
-                        <span className="text-[#354F58] block">Est. Laba Bersih</span>
+                        <span className="text-[#2D4852] block">Est. Laba Bersih</span>
                         <span className="font-bold text-forest tabular-nums">
                           {formatRupiah(p.estimated_profit)}
                         </span>

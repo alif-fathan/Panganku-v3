@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -13,11 +13,13 @@ import {
   ClipboardList,
   LayoutDashboard,
   LogOut,
+  Menu,
   Settings,
   Sprout,
   Store,
   Truck,
   Wallet,
+  X,
 } from "lucide-react";
 import { useAuthStore } from "@/stores/auth-store";
 import { apiRequest } from "@/lib/api";
@@ -63,6 +65,7 @@ export function AppShell({
   const { user, hydrated, clearSession } = useAuthStore();
   const marketCheckInFlight = useRef(false);
   const marketCheckWarned = useRef(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const { data: notifications = [] } = useQuery<any[]>({
     queryKey: ["notifications"],
@@ -111,6 +114,15 @@ export function AppShell({
     }
   }, [hydrated, user, router]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobileMenuOpen]);
+
   if (!hydrated || !user) {
     return (
       <div className="min-h-screen p-8 space-y-4">
@@ -128,12 +140,15 @@ export function AppShell({
   const isAiAssistantPage = pathname.replace(/\/+$/, "") === "/ai-assistant";
   const mobileItems = [
     navItems[0],
-    navItems[1],
+    {
+      ...(user.role === "BUYER" ? navItems[2] : navItems[1]),
+      label: user.role === "BUYER" ? "Pesanan" : "Budidaya",
+    },
     { href: "/ai-assistant", label: "AI", icon: Bot },
-    { href: "/notifications", label: "Notif", icon: Bell },
-    { href: "/settings", label: "Akun", icon: Settings },
+    { href: "/marketplace", label: "Pasar", icon: Store },
   ];
   const handleLogout = () => {
+    setMobileMenuOpen(false);
     clearSession();
     router.push("/login");
   };
@@ -229,14 +244,14 @@ export function AppShell({
             </div>
             <div className="min-w-0 flex-1">
               <div className="text-xs font-semibold truncate">{user.full_name}</div>
-              <div className="text-[10px] text-white/65 truncate">
+              <div className="text-[10px] text-white/85 truncate">
                 {user.role === "FARMER" ? "Petani" : "Pembeli / Distributor"}
               </div>
             </div>
             <button
               onClick={handleLogout}
               title="Keluar"
-              className="p-1.5 rounded-lg text-white/70 hover:bg-white/10 hover:text-white transition"
+              className="p-1.5 rounded-lg text-white/85 hover:bg-white/10 hover:text-white transition"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -246,69 +261,6 @@ export function AppShell({
 
       {/* Main Content Area */}
       <div className="relative isolate flex-1 flex flex-col min-w-0 pb-[calc(5.75rem+env(safe-area-inset-bottom))] lg:pb-0">
-        {(pathname === "/dashboard" || pathname === "/dashboard/") && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-70"
-            style={{ backgroundImage: "url('/dashboard-reports-bg.jpg')" }}
-          />
-        )}
-        {(pathname === "/marketplace" || pathname === "/marketplace/") && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 -z-10 bg-[#F7F9E1] bg-cover bg-center bg-no-repeat opacity-60"
-            style={{ backgroundImage: "url('/marketplace-bg.jpg')" }}
-          />
-        )}
-        {(pathname === "/purchase-orders" || pathname === "/purchase-orders/") && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 -z-10 bg-[#F7F9E1] bg-cover bg-center bg-no-repeat opacity-50"
-            style={{ backgroundImage: "url('/purchase-orders-bg.jpg')" }}
-          />
-        )}
-        {(pathname === "/reports" || pathname === "/reports/") && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-70"
-            style={{ backgroundImage: "url('/dashboard-reports-bg.jpg')" }}
-          />
-        )}
-        {(pathname === "/notifications" || pathname === "/notifications/") && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-60"
-            style={{ backgroundImage: "url('/notifications-bg.jpg')" }}
-          />
-        )}
-        {(pathname === "/ai-assistant" || pathname === "/ai-assistant/") && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-50"
-            style={{ backgroundImage: "url('/ai-assistant-scene-bg.jpg')" }}
-          />
-        )}
-        {pathname.startsWith("/cultivation") && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-60"
-            style={{ backgroundImage: "url('/cultivation-bg.jpg')" }}
-          />
-        )}
-        {pathname.startsWith("/finances") && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-60"
-            style={{ backgroundImage: "url('/finances-bg.jpg')" }}
-          />
-        )}
-        {(pathname === "/harvest" || pathname === "/harvest/") && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-60"
-            style={{ backgroundImage: "url('/harvest-bg.jpg')" }}
-          />
-        )}
         {/* Floating Liquid Glass Top Bar */}
         <header className="sticky top-3 z-30 mx-3 lg:mx-6 mt-3 rounded-2xl liquid-glass-nav px-4 lg:px-6 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
@@ -326,7 +278,7 @@ export function AppShell({
                 {title || "PANGANKU"}
               </h1>
               {subtitle && (
-                <p className="text-xs text-[#354F58] truncate hidden sm:block">
+                <p className="text-[11px] sm:text-xs text-[#2D4852] line-clamp-2">
                   {subtitle}
                 </p>
               )}
@@ -337,6 +289,7 @@ export function AppShell({
             {!isAiAssistantPage && (
               <Link
                 href="/ai-assistant"
+                aria-label="Tanya PANGANKU AI"
                 className="inline-flex items-center gap-1.5 pl-1 pr-3.5 py-1 rounded-full liquid-btn-primary text-xs font-semibold"
               >
                 <span className="relative flex h-8 w-8 shrink-0 items-center justify-center">
@@ -376,35 +329,115 @@ export function AppShell({
       </div>
 
       {/* Mobile Floating Liquid Glass Bottom Dock */}
-      <nav className="lg:hidden fixed bottom-[calc(0.5rem+env(safe-area-inset-bottom))] inset-x-3 z-40 rounded-2xl liquid-glass-nav px-2 py-1.5 flex justify-around">
+      {mobileMenuOpen && (
+        <div
+          className="lg:hidden fixed inset-0 z-50 bg-forest-800/35 backdrop-blur-sm flex items-end justify-center p-3"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mobile-menu-title"
+            className="w-full max-w-lg max-h-[75vh] overflow-y-auto rounded-[1.75rem] liquid-glass p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_24px_60px_rgba(18,41,50,0.24)]"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <div>
+                <h2 id="mobile-menu-title" className="font-bold text-charcoal">
+                  Semua Fitur
+                </h2>
+                <p className="text-xs text-[#2D4852]">
+                  Navigasi PANGANKU
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Tutup menu"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 rounded-full text-forest hover:bg-white/70"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <nav aria-label="Semua halaman" className="grid grid-cols-2 gap-2">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const currentPath = pathname.replace(/\/+$/, "") || "/";
+                const active =
+                  currentPath === item.href ||
+                  (item.href !== "/dashboard" && currentPath.startsWith(item.href));
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={cn(
+                      "flex min-h-12 items-center gap-2.5 rounded-xl border px-3 py-2 text-sm font-semibold transition",
+                      active
+                        ? "border-agro/30 bg-limefresh/70 text-forest-800"
+                        : "border-white/80 bg-white/65 text-[#2D4852] hover:bg-white"
+                    )}
+                  >
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span className="truncate">{item.label}</span>
+                    {item.href === "/notifications" && unreadCount > 0 && (
+                      <span className="ml-auto min-w-5 h-5 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">
+                        {unreadCount > 9 ? "9+" : unreadCount}
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="mt-3 w-full min-h-12 flex items-center gap-2.5 rounded-xl border border-rose-200 bg-rose-50/80 px-3 py-2 text-sm font-semibold text-rose-800 hover:bg-rose-100"
+            >
+              <LogOut className="w-4 h-4" />
+              Keluar
+            </button>
+          </section>
+        </div>
+      )}
+      <nav aria-label="Navigasi utama mobile" className="lg:hidden fixed bottom-[calc(0.5rem+env(safe-area-inset-bottom))] inset-x-3 z-40 rounded-2xl liquid-glass-nav px-1 sm:px-2 py-1.5 flex justify-around">
         {mobileItems.map((item) => {
           const Icon = item.icon;
           const currentPath = pathname.replace(/\/+$/, "") || "/";
           const active =
             currentPath === item.href ||
             (item.href !== "/dashboard" && currentPath.startsWith(item.href));
-          const isNotif = item.href === "/notifications";
           return (
             <Link
               key={item.href}
               href={item.href}
+              aria-label={item.label}
               className={cn(
-                "relative flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-semibold transition-all duration-200 active:scale-95",
-                active ? "liquid-btn-primary text-forest" : "text-[#354F58] hover:bg-white/40"
+                "relative flex min-w-0 flex-1 flex-col items-center gap-0.5 px-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all duration-200 active:scale-95",
+                active ? "liquid-btn-primary text-forest" : "text-[#2D4852] hover:bg-white/40"
               )}
             >
               <div className="relative">
                 <Icon className="w-5 h-5" />
-                {isNotif && unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-2 min-w-[15px] h-[15px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">
-                    {unreadCount}
-                  </span>
-                )}
               </div>
               <span>{item.label}</span>
             </Link>
           );
         })}
+        <button
+          type="button"
+          aria-label="Buka semua fitur"
+          aria-expanded={mobileMenuOpen}
+          onClick={() => setMobileMenuOpen(true)}
+          className={cn(
+            "relative flex min-w-0 flex-1 flex-col items-center gap-0.5 px-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all duration-200 active:scale-95",
+            mobileMenuOpen ? "liquid-btn-primary text-forest" : "text-[#2D4852] hover:bg-white/40"
+          )}
+        >
+          <Menu className="w-5 h-5" />
+          <span>Menu</span>
+        </button>
       </nav>
     </div>
   );

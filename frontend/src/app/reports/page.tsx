@@ -84,7 +84,7 @@ export default function ReportsPage() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {buyerRole ? (
-            <div className="text-xs text-[#354F58]">Ringkasan khusus transaksi pembelian dan pengiriman Anda.</div>
+            <div className="text-xs text-[#2D4852]">Ringkasan khusus transaksi pembelian dan pengiriman Anda.</div>
           ) : (
             <Select
               className="w-auto py-2 text-xs font-semibold"
@@ -137,30 +137,30 @@ export default function ReportsPage() {
         {/* Summary KPI Strip */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <Card className="p-5">
-            <div className="text-xs text-[#354F58]">{buyerRole ? "PO Selesai" : "Tingkat Pemenuhan PO"}</div>
+            <div className="text-xs text-[#2D4852]">{buyerRole ? "PO Selesai" : "Tingkat Pemenuhan PO"}</div>
             <div className="text-3xl font-extrabold text-forest tabular-nums mt-1">
               {buyerRole
                 ? `${analytics?.po_fulfillment?.completed_pos ?? 0}/${analytics?.po_fulfillment?.total_pos ?? 0}`
                 : `${analytics?.po_fulfillment?.fulfillment_rate_pct ?? 0}%`}
             </div>
-            <div className="text-xs text-[#354F58] mt-1">
+            <div className="text-xs text-[#2D4852] mt-1">
               {analytics?.po_fulfillment?.completed_pos ?? 0} dari{" "}
               {analytics?.po_fulfillment?.total_pos ?? 0} PO selesai
             </div>
           </Card>
           <Card className="p-5">
-            <div className="text-xs text-[#354F58]">{buyerRole ? "Transaksi Dianalisis" : "Proyek Dianalisis"}</div>
+            <div className="text-xs text-[#2D4852]">{buyerRole ? "Transaksi Dianalisis" : "Proyek Dianalisis"}</div>
             <div className="text-3xl font-extrabold text-charcoal tabular-nums mt-1">
               {buyerRole ? analytics?.buyer_orders?.length ?? 0 : analytics?.project_performance?.length ?? 0}
             </div>
-            <div className="text-xs text-[#354F58] mt-1">{buyerRole ? "Seluruh PO akun pembeli" : "Aktif & historis tercatat"}</div>
+            <div className="text-xs text-[#2D4852] mt-1">{buyerRole ? "Seluruh PO akun pembeli" : "Aktif & historis tercatat"}</div>
           </Card>
           <Card className="p-5">
-            <div className="text-xs text-[#354F58]">{buyerRole ? "Pengiriman Dipantau" : "Snapshot Tersimpan"}</div>
+            <div className="text-xs text-[#2D4852]">{buyerRole ? "Pengiriman Dipantau" : "Snapshot Tersimpan"}</div>
             <div className="text-3xl font-extrabold text-charcoal tabular-nums mt-1">
               {buyerRole ? analytics?.buyer_deliveries?.length ?? 0 : analytics?.snapshots?.length ?? 0}
             </div>
-            <div className="text-xs text-[#354F58] mt-1">{buyerRole ? "Pengiriman tertaut dengan akun Anda" : "Riwayat laporan di database"}</div>
+            <div className="text-xs text-[#2D4852] mt-1">{buyerRole ? "Pengiriman tertaut dengan akun Anda" : "Riwayat laporan di database"}</div>
           </Card>
         </div>
 
@@ -231,7 +231,7 @@ export default function ReportsPage() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-warmbg text-[#354F58] border-b border-[#DCE8D3]">
+              <thead className="bg-warmbg text-[#2D4852] border-b border-[#DCE8D3]">
                 {buyerRole ? (
                   <tr>
                     <th className="py-3 px-5 font-semibold">PO</th>

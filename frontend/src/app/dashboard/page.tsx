@@ -15,16 +15,18 @@ import {
 } from "recharts";
 import {
   ArrowUpRight,
+  BarChart3,
   Bot,
   ClipboardList,
   CloudRain,
   LocateFixed,
   MapPin,
-  ShieldAlert,
   Sprout,
+  Store,
   TrendingUp,
   Truck,
   Wallet,
+  type LucideIcon,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Badge, Button, Card, Skeleton } from "@/components/ui/primitives";
@@ -71,6 +73,56 @@ export default function DashboardPage() {
         <FarmerDashboard data={data} />
       )}
     </AppShell>
+  );
+}
+
+type DashboardShortcut = {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+};
+
+const FARMER_SHORTCUTS: DashboardShortcut[] = [
+  { href: "/cultivation", label: "Budidaya", icon: Sprout },
+  { href: "/finances", label: "Keuangan", icon: Wallet },
+  { href: "/marketplace", label: "Pasar", icon: Store },
+  { href: "/purchase-orders", label: "Pesanan", icon: ClipboardList },
+  { href: "/harvest", label: "Panen & Kirim", icon: Truck },
+  { href: "/reports", label: "Laporan", icon: BarChart3 },
+];
+
+const BUYER_SHORTCUTS: DashboardShortcut[] = [
+  { href: "/marketplace", label: "Marketplace", icon: Store },
+  { href: "/purchase-orders", label: "Pesanan", icon: ClipboardList },
+  { href: "/harvest", label: "Pengiriman", icon: Truck },
+  { href: "/reports", label: "Laporan", icon: BarChart3 },
+];
+
+function DashboardShortcuts({ items }: { items: DashboardShortcut[] }) {
+  return (
+    <section
+      aria-label="Pintasan fitur"
+      className="sm:hidden rounded-2xl liquid-glass p-2"
+    >
+      <h2 className="text-xs font-bold text-charcoal mb-1.5">Pintasan Fitur</h2>
+      <nav className="grid grid-cols-6 gap-1" aria-label="Fitur dashboard">
+        {items.map(({ href, label, icon: Icon }) => (
+          <Link
+            key={href}
+            href={href}
+            aria-label={label}
+            className="flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-white/75 bg-white/55 px-0.5 py-2 text-center transition hover:bg-white/90 active:scale-95 sm:gap-1 sm:px-1 sm:py-2"
+          >
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-limefresh/55 text-forest sm:h-7 sm:w-7">
+              <Icon className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
+            </span>
+            <span className="w-full truncate text-[9px] font-semibold leading-tight text-[#2D4852]">
+              {label}
+            </span>
+          </Link>
+        ))}
+      </nav>
+    </section>
   );
 }
 
@@ -276,31 +328,17 @@ function FarmerDashboard({ data }: { data: any }) {
   const weatherBadge = DATA_TYPE_LABELS[data.weather?.data_type || "SAMPLE"];
 
   return (
-    <div className="space-y-6 dashboard-card-surfaces">
-      {/* Pending Approval Alert */}
-      {data.pending_approvals_count > 0 && (
-        <Card className="p-4 bg-amber-50 border-amber-200 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <ShieldAlert className="w-5 h-5 text-amber-700 shrink-0" />
-            <div className="text-xs sm:text-sm text-amber-900">
-              Ada <strong>{data.pending_approvals_count} permintaan persetujuan AI</strong> yang
-              menunggu keputusan Anda sebelum dieksekusi ke database.
-            </div>
-          </div>
-          <Link href="/ai-assistant">
-            <Button variant="primary" size="sm">Tinjau Sekarang</Button>
-          </Link>
-        </Card>
-      )}
+    <div className="space-y-4 sm:space-y-6 dashboard-card-surfaces">
+      <DashboardShortcuts items={FARMER_SHORTCUTS} />
 
       {/* 6 KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 xl:grid-cols-3 gap-2 sm:gap-4">
         {kpiCards.map((c) => {
           const Icon = c.icon;
           return (
             <Link key={c.label} href={c.href}>
               <Card
-                className={`p-5 h-full transition hover:-translate-y-0.5 ${
+                className={`p-2.5 sm:p-5 h-full transition hover:-translate-y-0.5 ${
                   c.highlight
                     ? "liquid-glass-dark text-white hover:border-limefresh/60"
                     : "hover:border-white/95"
@@ -308,37 +346,37 @@ function FarmerDashboard({ data }: { data: any }) {
               >
                 <div className="flex items-start justify-between">
                   <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                    className={`w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center ${
                       c.highlight
                         ? "bg-limefresh text-forest-800"
                         : "bg-forest-50 text-forest"
                     }`}
                   >
-                    <Icon className="w-5 h-5" />
+                    <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                   </div>
                   <ArrowUpRight
                     className={`w-4 h-4 ${
-                      c.highlight ? "text-white/60" : "text-[#49636B]"
+                      c.highlight ? "text-white/80" : "text-[#354F58]"
                     }`}
                   />
                 </div>
                 <div
-                  className={`text-xs font-medium mt-3 ${
-                    c.highlight ? "text-white/75" : "text-[#354F58]"
+                  className={`text-[9px] sm:text-xs font-medium mt-1.5 sm:mt-3 leading-tight ${
+                    c.highlight ? "text-white/90" : "text-[#2D4852]"
                   }`}
                 >
                   {c.label}
                 </div>
                 <div
-                  className={`text-2xl font-extrabold tabular-nums mt-0.5 tracking-tight ${
+                  className={`text-base sm:text-2xl font-extrabold tabular-nums mt-0.5 sm:mt-1 tracking-tight leading-tight break-words ${
                     c.highlight ? "text-limefresh" : "text-charcoal"
                   }`}
                 >
                   {c.value}
                 </div>
                 <div
-                  className={`text-[11px] mt-1 ${
-                    c.highlight ? "text-white/65" : "text-[#405B65]"
+                  className={`text-[8px] sm:text-[11px] mt-0.5 sm:mt-1 leading-tight line-clamp-2 ${
+                    c.highlight ? "text-white/85" : "text-[#354F58]"
                   }`}
                 >
                   {c.desc}
@@ -351,13 +389,13 @@ function FarmerDashboard({ data }: { data: any }) {
 
       {/* Main Chart + Weather Card */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <Card className="lg:col-span-8 p-6">
-          <div className="flex items-center justify-between mb-4">
+        <Card className="lg:col-span-8 p-4 sm:p-6">
+          <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
             <div>
               <h2 className="text-sm font-bold text-charcoal">
                 Perbandingan Biaya vs Pendapatan per Proyek
               </h2>
-              <p className="text-xs text-[#354F58]">
+              <p className="text-xs text-[#2D4852]">
                 Dihitung langsung dari catatan biaya operasional dan proyeksi panen.
               </p>
             </div>
@@ -365,13 +403,13 @@ function FarmerDashboard({ data }: { data: any }) {
               <Button variant="outline" size="sm">Kelola Biaya</Button>
             </Link>
           </div>
-          <div className="h-64">
+          <div className="h-48 sm:h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.finance_chart || []}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#DCE8D3" />
                 <XAxis dataKey="name" tick={{ fontSize: 12, fill: "#204654" }} />
                 <YAxis
-                  tick={{ fontSize: 11, fill: "#49636B" }}
+                  tick={{ fontSize: 11, fill: "#354F58" }}
                   tickFormatter={(v) => `${Math.round(v / 1_000_000)}jt`}
                 />
                 <Tooltip
@@ -385,7 +423,7 @@ function FarmerDashboard({ data }: { data: any }) {
           </div>
         </Card>
 
-        <Card className="lg:col-span-4 p-6 flex flex-col justify-between">
+        <Card className="lg:col-span-4 p-4 sm:p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -394,19 +432,19 @@ function FarmerDashboard({ data }: { data: any }) {
               </div>
               <Badge className={weatherBadge.className}>{weatherBadge.label}</Badge>
             </div>
-            <div className="text-xs text-[#354F58] mt-1">{data.weather?.location}</div>
-            <div className="flex items-end gap-3 mt-4">
-              <div className="text-4xl font-extrabold text-forest tabular-nums">
+            <div className="text-xs text-[#2D4852] mt-1">{data.weather?.location}</div>
+            <div className="flex items-end gap-3 mt-3 sm:mt-4">
+              <div className="text-3xl sm:text-4xl font-extrabold text-forest tabular-nums">
                 {data.weather?.temperature_c}°C
               </div>
-              <div className="text-xs text-[#354F58] pb-1">
+              <div className="text-xs text-[#2D4852] pb-1">
                 Kelembapan {data.weather?.humidity_pct}%
               </div>
             </div>
             <div className="text-xs font-semibold text-charcoal mt-2">
               {data.weather?.condition}
             </div>
-            <p className="text-xs text-[#2F4A54] leading-relaxed mt-2 bg-white/60 p-3 rounded-xl border border-white/80">
+            <p className="text-xs text-[#253F49] leading-relaxed mt-2 bg-white/60 p-3 rounded-xl border border-white/80">
               {data.weather?.advisory}
             </p>
             <Button
@@ -422,49 +460,49 @@ function FarmerDashboard({ data }: { data: any }) {
                 ? "Hentikan Pelacakan Perangkat"
                 : "Aktifkan GPS Perangkat"}
             </Button>
-            <p className="text-[10px] text-[#354F58] mt-2">
-              Izinkan lokasi untuk situs ini dan biarkan halaman terbuka. GPS hanya dipakai sementara; koordinat lahan tersimpan tidak diubah.
-            </p>
-            {devicePosition && (
-              <div className="text-[10px] text-forest font-mono mt-2">
-                {gpsTracking ? "Posisi perangkat" : "Posisi terakhir"}:{" "}
-                {devicePosition.latitude.toFixed(5)}, {devicePosition.longitude.toFixed(5)}
-                {" • "}akurasi ±{Math.round(devicePosition.accuracy)} m
-                {" • "}fix {new Date(devicePosition.updatedAt).toLocaleTimeString("id-ID")}
-              </div>
-            )}
             {gpsMessage && (
               <p className="text-[10px] text-amber-800 bg-amber-50/80 rounded-lg p-2 mt-2">
                 {gpsMessage}
               </p>
             )}
           </div>
-          <div className="mt-3 pt-2.5 border-t border-[#DCE8D3] space-y-0.5 text-[10px] text-[#3E5B65]">
-            {devicePosition ? (
-              <div className="font-mono">
-                GPS perangkat: {devicePosition.latitude.toFixed(4)}, {devicePosition.longitude.toFixed(4)}
+          <details className="mt-3 border-t border-[#DCE8D3] pt-2.5">
+            <summary className="cursor-pointer text-[10px] font-semibold text-[#3E5B65]">
+              Detail GPS & sumber cuaca
+            </summary>
+            <div className="mt-2 space-y-1 text-[10px] text-[#3E5B65]">
+              <p>
+                Izinkan lokasi untuk situs ini dan biarkan halaman terbuka. GPS hanya dipakai sementara; koordinat lahan tersimpan tidak diubah.
+              </p>
+              {devicePosition ? (
+                <div className="font-mono">
+                  {gpsTracking ? "Posisi perangkat" : "Posisi terakhir"}:{" "}
+                  {devicePosition.latitude.toFixed(5)}, {devicePosition.longitude.toFixed(5)}
+                  {" • "}akurasi ±{Math.round(devicePosition.accuracy)} m
+                  {" • "}fix {new Date(devicePosition.updatedAt).toLocaleTimeString("id-ID")}
+                </div>
+              ) : data.weather?.latitude && data.weather?.longitude ? (
+                <div className="font-mono">
+                  Koordinat lahan tersimpan (bukan posisi live): {Number(data.weather.latitude).toFixed(4)}, {Number(data.weather.longitude).toFixed(4)}
+                </div>
+              ) : null}
+              <div>
+                Cuaca: {data.weather?.source}; referensi terdekat ±{data.weather?.distance_to_station_km} km.
               </div>
-            ) : data.weather?.latitude && data.weather?.longitude ? (
-              <div className="font-mono">
-                Koordinat lahan tersimpan (bukan posisi live): {Number(data.weather.latitude).toFixed(4)}, {Number(data.weather.longitude).toFixed(4)}
+              <div>
+                Prakiraan wilayah, bukan pengukuran sensor langsung di lahan.
+                {data.weather?.retrieved_at &&
+                  ` Diperbarui ${new Date(data.weather.retrieved_at).toLocaleTimeString("id-ID")}.`}
               </div>
-            ) : null}
-            <div className="truncate">
-              Cuaca: {data.weather?.source}; referensi terdekat ±{data.weather?.distance_to_station_km} km.
             </div>
-            <div>
-              Prakiraan wilayah, bukan pengukuran sensor langsung di lahan.
-              {data.weather?.retrieved_at &&
-                ` Diperbarui ${new Date(data.weather.retrieved_at).toLocaleTimeString("id-ID")}.`}
-            </div>
-          </div>
+          </details>
         </Card>
       </div>
 
       {/* Bottom Row: Active Projects & POs */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <Card className="p-6">
-          <div className="flex items-center justify-between mb-4">
+        <Card className="p-4 sm:p-6">
+          <div className="flex items-center justify-between mb-3 sm:mb-4">
             <h2 className="text-sm font-bold text-charcoal">Proyek Budidaya Anda</h2>
             <Link href="/cultivation" className="text-xs font-semibold text-forest hover:underline">
               Lihat Semua
@@ -482,7 +520,7 @@ function FarmerDashboard({ data }: { data: any }) {
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="text-sm font-bold text-charcoal truncate">{p.name}</div>
-                      <div className="text-xs text-[#354F58] mt-0.5">
+                      <div className="text-xs text-[#2D4852] mt-0.5">
                         {p.area_hectares} ha • Est. Panen {formatDateID(p.estimated_harvest_date)}
                       </div>
                     </div>
@@ -505,8 +543,8 @@ function FarmerDashboard({ data }: { data: any }) {
           </div>
         </Card>
 
-        <Card className="p-6">
-          <div className="flex items-center justify-between mb-4">
+        <Card className="p-4 sm:p-6">
+          <div className="flex items-center justify-between mb-3 sm:mb-4">
             <h2 className="text-sm font-bold text-charcoal">Purchase Order Terbaru</h2>
             <Link href="/purchase-orders" className="text-xs font-semibold text-forest hover:underline">
               Kelola PO
@@ -525,7 +563,7 @@ function FarmerDashboard({ data }: { data: any }) {
                       <span className="font-mono text-xs font-bold text-forest">{po.po_number}</span>
                       <Badge className={st.className}>{st.label}</Badge>
                     </div>
-                    <div className="text-xs text-[#354F58] mt-1 truncate">
+                    <div className="text-xs text-[#2D4852] mt-1 truncate">
                       {po.commodity} • {po.quantity_kg} kg @ {formatRupiah(po.offered_price_per_kg)}/kg
                     </div>
                   </div>
@@ -552,8 +590,10 @@ function FarmerDashboard({ data }: { data: any }) {
 function BuyerDashboard({ data }: { data: any }) {
   const k = data.kpis;
   return (
-    <div className="space-y-6 dashboard-card-surfaces">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="space-y-4 sm:space-y-6 dashboard-card-surfaces">
+      <DashboardShortcuts items={BUYER_SHORTCUTS} />
+
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         {[
           { label: "Total PO Dibuat", value: k.total_po, icon: ClipboardList },
           { label: "PO Aktif", value: k.active_po_count, icon: TrendingUp },
@@ -562,12 +602,12 @@ function BuyerDashboard({ data }: { data: any }) {
         ].map((item) => {
           const Icon = item.icon;
           return (
-            <Card key={item.label} className="p-5">
-              <div className="w-9 h-9 rounded-xl bg-forest-50 text-forest flex items-center justify-center">
-                <Icon className="w-5 h-5" />
+            <Card key={item.label} className="p-2.5 sm:p-5">
+              <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-forest-50 text-forest flex items-center justify-center">
+                <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
               </div>
-              <div className="text-xs text-[#354F58] mt-3">{item.label}</div>
-              <div className="text-2xl font-extrabold text-charcoal tabular-nums mt-0.5">
+              <div className="text-[9px] sm:text-xs text-[#2D4852] mt-1.5 sm:mt-3 leading-tight">{item.label}</div>
+              <div className="text-base sm:text-2xl font-extrabold text-charcoal tabular-nums mt-0.5 sm:mt-1 leading-tight break-words">
                 {item.value}
               </div>
             </Card>
@@ -575,8 +615,8 @@ function BuyerDashboard({ data }: { data: any }) {
         })}
       </div>
 
-      <Card className="p-6">
-        <div className="flex items-center justify-between mb-4">
+      <Card className="p-4 sm:p-6">
+        <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
           <h2 className="text-sm font-bold text-charcoal">Daftar Purchase Order Anda</h2>
           <Link href="/marketplace">
             <Button variant="primary" size="sm">Buat PO Baru</Button>
@@ -589,7 +629,7 @@ function BuyerDashboard({ data }: { data: any }) {
               <div key={po.id} className="p-3.5 rounded-xl border border-[#DCE8D3] flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div className="font-mono text-xs font-bold text-forest">{po.po_number}</div>
-                  <div className="text-xs text-[#354F58] mt-0.5">
+                  <div className="text-xs text-[#2D4852] mt-0.5">
                     {po.commodity} • {po.quantity_kg} kg @ {formatRupiah(po.offered_price_per_kg)}/kg
                   </div>
                 </div>
